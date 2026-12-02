@@ -1,42 +1,63 @@
-site_name: 'SSO Kepri Documentation'
-site_description: 'Single Sign-On (SSO) Kepri Usage Documentation'
-site_author: 'KIIS Kominfo Kepri'
+site_name: SSO Kepri
+site_description: Dokumentasi integrasi dan operasi Single Sign-On Pemerintah Provinsi Kepulauan Riau
+site_author: KIIS Kominfo Kepri
+site_url: https://kiiskominfokepri.github.io/sso-kepri-documentation/
 docs_dir: docs/
-repo_name: 'kiiskominfokepri/sso-kepri-documentation'
+repo_name: kiiskominfokepri/sso-kepri-documentation
 repo_url: https://github.com/kiiskominfokepri/sso-kepri-documentation
-theme:  
+edit_uri: edit/master/docs/
+
+theme:
   name: material
-  # custom_dir: overrides
+  language: id
   features:
-    - content.code.copy  
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
   palette:
     - scheme: default
+      primary: indigo
+      accent: amber
       toggle:
         icon: material/brightness-7
-        name: Switch to dark mode
+        name: Mode gelap
     - scheme: slate
+      primary: indigo
+      accent: amber
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
-nav:
-  - Home: index.md
-  - OIDC Scopes: scopes.md
-  - Endpoints: endpoints.md
-  - Client Registration: client-registration.md
-  - Server-Side Apps: server-side-apps.md
-  - Mobile & Native Apps: mobile-and-native-apps.md
-  - License: license.md
-  - About: about.md
+        name: Mode terang
+
 markdown_extensions:
-  - pymdownx.highlight:
-      extend_pygments_lang:
-        - name: php-inline
-          lang: php
-          options:
-            startinline: true
-        - name: pycon3
-          lang: pycon
-          options:
-            python3: true
-      linenums_style: pymdownx-inline
-  - pymdownx.inlinehilite:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Beranda: index.md
+  - Untuk Integrator:
+      - Mulai cepat: getting-started.md
+      - Arsitektur & batas tanggung jawab: architecture.md
+      - Endpoint OIDC: endpoints.md
+      - Scope & claims: scopes.md
+      - Alur authorization code: authorization-code-flow.md
+      - Registrasi client: client-registration.md
+      - Server-side apps: server-side-apps.md
+      - Mobile, native & SPA: mobile-and-native-apps.md
+      - Logout & sesi: logout-and-sessions.md
+      - Troubleshooting: troubleshooting.md
+  - Untuk Operator:
+      - Operasi Admin: admin-operations.md
+  - Tentang:
+      - Tentang SSO Kepri: about.md
+      - Lisensi: license.md
